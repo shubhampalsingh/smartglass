@@ -10,8 +10,8 @@ export default function GuidesPage() {
         Setup <span className="gradient-text">guides</span>
       </h1>
       <p className="mt-2 max-w-xl text-dim">
-        Field-tested walkthroughs — cables, settings, battery math, and the
-        gotchas the spec sheets don&apos;t mention.
+        How to connect each device, the settings to check, and what to try when
+        nothing shows up.
       </p>
       <div className="mt-8 space-y-4">
         {GUIDES.map((g) => (

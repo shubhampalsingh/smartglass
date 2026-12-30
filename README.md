@@ -1,35 +1,32 @@
 # 🕶️ smartglass.games — gaming on smart glasses, figured out
 
-The authority hub for gaming on AR display glasses: honest editorial rankings, device pages with gaming-specific verdicts and compatibility notes, and field-tested setup guides.
+An editorial site comparing display glasses for gaming, with setup guides for the Steam Deck, Switch, consoles and phones.
 
-**Content at launch**
+- **Comparison**: 8 pairs with specs, a verdict, points where sources disagree, and links to the sources
+- **5 guides**: the basics, Steam Deck, Switch and Switch 2, phone and cloud gaming, and how to choose
+- **"The Drop"**: newsletter signup, stored in Postgres
 
-- **Rankings** — 7 devices scored for *gaming specifically* (latency, refresh, brightness, tracking, ecosystem): Viture Beast, XREAL One Pro, RayNeo Air 4 Pro, Rokid AR Lite, Viture Luma Pro, XREAL One, ROG × XREAL R1
-- **Device pages** — verdict, pros/cons, full specs, and per-platform compatibility (Steam Deck, Switch/Switch 2, PS5/Xbox remote, cloud gaming, phones)
-- **5 setup guides** — the 2026 starter guide, Steam Deck setup, Switch/Switch 2 docks & adapters, the phone+glasses+controller cloud rig, and the 6-specs buying guide
-- **"The Drop"** — newsletter capture (Postgres `Subscriber` table)
+All content is in `src/data/glasses.ts` and `src/data/guides.ts`. To update the site, edit those files and redeploy.
 
-All content lives in code (`src/data/glasses.ts`, `src/data/guides.ts`) — updating the site is editing those files and redeploying. Buy buttons point at `buyUrl` per device: **swap `#` for your affiliate links** (Amazon Associates etc.) to monetize.
+## Editorial rules
 
-**Stack:** Next.js 16 · TypeScript · Tailwind v4 (glassmorphism design system) · react-markdown + remark-gfm · Prisma + Postgres (newsletter only — no auth, no AI keys needed). The simplest deploy in the portfolio.
+- Nobody has tested these products for the site. Pages say "compared from published specs and reviews". Don't add scores or testing claims unless you test.
+- **Open the linked sources and confirm the specs before launch**, then again every quarter. Update `CHECKED` in `src/data/glasses.ts` when you do.
+- The "Check price" button appears only when a device has a `buyUrl`, and it is labelled as an affiliate link.
+
+**Stack:** Next.js 16 · TypeScript · Tailwind v4 · Prisma + Postgres (newsletter only). No sign-in or AI key needed.
 
 ## Local development
 
 ```bash
 npm install
-cp .env.example .env      # optional — only for newsletter storage
-npx prisma db push        # only if using the newsletter
+cp .env.example .env      # optional, only for the newsletter
+npx prisma db push        # optional, only for the newsletter
 npm run dev
 ```
 
 ## Deploy (Vercel + smartglass.games)
 
-1. Push to GitHub, import at vercel.com/new.
-2. (Optional) add `DATABASE_URL` and run `npx prisma db push` for newsletter storage.
-3. Vercel → Domains → add `smartglass.games`; set the DNS records shown at your registrar.
-
-## Editorial maintenance
-
-- New device → add an entry to `GLASSES` (score it for gaming, write the verdict), redeploy.
-- Prices/specs drift — re-verify quarterly; the hardware cycle in this category is fast.
-- The site's credibility IS the product: keep verdicts honest, mark affiliate links, never sell rankings (the footer promises this).
+1. Import the repo at vercel.com/new.
+2. Optional: add `DATABASE_URL` and run `npx prisma db push`.
+3. Add `smartglass.games` under Domains and set the DNS records Vercel shows.

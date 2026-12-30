@@ -1,24 +1,22 @@
 import Link from "next/link";
-import { GLASSES } from "@/data/glasses";
+import { CHECKED, GLASSES } from "@/data/glasses";
 
-export const metadata = { title: "Gaming glasses rankings — smartglass.games" };
+export const metadata = { title: "Gaming glasses compared — smartglass.games" };
 
 export default function GlassesPage() {
-  const ranked = [...GLASSES].sort((a, b) => b.gamingScore - a.gamingScore);
-
   return (
     <div className="pt-12">
       <h1 className="display text-4xl font-bold">
-        The <span className="gradient-text">rankings</span>
+        Gaming glasses, <span className="gradient-text">compared</span>
       </h1>
       <p className="mt-2 max-w-xl text-dim">
-        Every pair worth considering for games, scored for gaming specifically
-        — latency, refresh, brightness, tracking, and ecosystem. Movie
-        performance is noted but doesn&apos;t move the score.
+        In the order we&apos;d consider them for games. This is our judgement
+        from published specs and reviews, not lab testing. Prices and specs
+        checked {CHECKED}.
       </p>
 
       <div className="mt-8 space-y-4">
-        {ranked.map((g, i) => (
+        {GLASSES.map((g, i) => (
           <Link
             key={g.slug}
             href={`/glasses/${g.slug}`}
@@ -28,17 +26,14 @@ export default function GlassesPage() {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="display text-xl font-bold">{g.name}</h2>
-                {g.award && <span className="tag tag-cyan">{g.award}</span>}
+                <span className="tag tag-cyan">{g.bestFor}</span>
               </div>
               <p className="mt-1 text-sm leading-relaxed text-dim">{g.tagline}</p>
               <p className="mt-1.5 text-xs text-dim/70">
-                {g.specs.resolution} · {g.specs.refresh} · {g.specs.brightness} · {g.specs.fov} FOV · {g.specs.weight}
+                {g.specs.resolution} · {g.specs.refresh} · {g.specs.brightness} · {g.specs.fov} FOV
               </p>
             </div>
-            <div className="flex items-center gap-4">
-              <span className="display text-lg font-bold">${g.price}</span>
-              <div className="score-ring">{g.gamingScore.toFixed(1)}</div>
-            </div>
+            <span className="display text-lg font-bold sm:max-w-40 sm:text-right">{g.price}</span>
           </Link>
         ))}
       </div>

@@ -57,8 +57,8 @@ export function NewsletterFooter() {
           )}
         </div>
         <p className="mt-8 text-center text-xs text-dim/60">
-          smartglass.games is an independent editorial site. Some outbound links
-          may become affiliate links; rankings are never for sale.
+          smartglass.games is an independent site, not affiliated with any brand
+          listed. Affiliate links are labelled, and placement is never for sale.
         </p>
       </div>
     </footer>

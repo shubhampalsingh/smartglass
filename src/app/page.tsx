@@ -1,28 +1,27 @@
 import Link from "next/link";
-import { GLASSES } from "@/data/glasses";
+import { CHECKED, GLASSES } from "@/data/glasses";
 import { GUIDES } from "@/data/guides";
 
 export default function Home() {
-  const ranked = [...GLASSES].sort((a, b) => b.gamingScore - a.gamingScore);
-  const podium = ranked.slice(0, 3);
+  const podium = GLASSES.slice(0, 3);
 
   return (
     <div className="pt-16">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="tag tag-cyan mx-auto w-fit">Updated for mid-2026 hardware</p>
+        <p className="tag tag-cyan mx-auto w-fit">Prices and specs checked {CHECKED}</p>
         <h1 className="mt-5 text-5xl font-bold leading-tight sm:text-6xl">
           Gaming on smart glasses,
           <br />
           <span className="gradient-text">figured out.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-dim">
-          A 150-inch screen that fits in your pocket is finally real. We rank
-          the hardware, test the setups, and tell you exactly what works with
-          your Steam Deck, Switch, or phone.
+          Which display glasses to buy, and how to connect them to your Steam
+          Deck, Switch, console or phone. Compared from published specs and
+          reviews, with sources on every page.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link href="/glasses" className="btn px-7 py-3">
-            See the rankings →
+            Compare the glasses →
           </Link>
           <Link href="/guides/gaming-on-smart-glasses-2026" className="btn-ghost px-7 py-3">
             New here? Start with the basics
@@ -32,18 +31,17 @@ export default function Home() {
 
       <section className="mt-20">
         <h2 className="display text-center text-3xl font-bold">
-          The <span className="gradient-text">podium</span>
+          Our <span className="gradient-text">top picks</span>
         </h2>
         <div className="mt-7 grid gap-5 md:grid-cols-3">
           {podium.map((g) => (
             <Link key={g.slug} href={`/glasses/${g.slug}`} className="glass glass-hover p-6">
-              {g.award && <p className="tag tag-cyan w-fit">{g.award}</p>}
+              <p className="tag tag-cyan w-fit">{g.bestFor}</p>
               <div className="mt-3 flex items-start justify-between gap-3">
                 <div>
                   <h3 className="display text-xl font-bold">{g.name}</h3>
-                  <p className="text-sm text-dim">${g.price}</p>
+                  <p className="text-sm text-dim">{g.price}</p>
                 </div>
-                <div className="score-ring">{g.gamingScore.toFixed(1)}</div>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-dim">{g.tagline}</p>
             </Link>
@@ -51,7 +49,7 @@ export default function Home() {
         </div>
         <p className="mt-4 text-center text-sm">
           <Link href="/glasses" className="font-semibold text-cyan hover:underline">
-            All {GLASSES.length} ranked →
+            All {GLASSES.length} pairs →
           </Link>
         </p>
       </section>
@@ -77,10 +75,11 @@ export default function Home() {
       <section className="glass mx-auto mt-20 max-w-2xl p-8">
         <h2 className="display text-2xl font-bold">The 30-second answer</h2>
         <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-dim">
-          <li>→ <span className="font-semibold text-frost">Best for gaming overall:</span> Viture Beast — HDR, 120Hz, and the dock/controller ecosystem nobody matches.</li>
-          <li>→ <span className="font-semibold text-frost">Most stable screen (Steam Deck):</span> XREAL One Pro — chip-anchored display, ~3ms latency.</li>
-          <li>→ <span className="font-semibold text-frost">Cheapest way in:</span> RayNeo Air 4 Pro — HDR10 at $299.</li>
-          <li>→ <span className="font-semibold text-frost">Switch 2 owners:</span> anything Viture — the only compatible dock decides it.</li>
+          <li>→ <span className="font-semibold text-frost">Steam Deck or ROG Ally:</span> VITURE Beast. Widest view, bright 1200p panels, tracking built in.</li>
+          <li>→ <span className="font-semibold text-frost">A screen that stays put:</span> XREAL 1 Pro+. The X1 chip pins it in place, whatever you plug in.</li>
+          <li>→ <span className="font-semibold text-frost">Cheapest way in:</span> RayNeo Air 4 Pro. HDR10 at $299, but no head tracking.</li>
+          <li>→ <span className="font-semibold text-frost">PS5, Xbox or desktop PC:</span> ROG XREAL R1. The HDMI dock is in the box.</li>
+          <li>→ <span className="font-semibold text-frost">Switch 2:</span> choose the dock before the glasses.</li>
         </ul>
       </section>
     </div>

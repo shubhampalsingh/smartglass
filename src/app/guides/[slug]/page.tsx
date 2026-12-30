@@ -2,10 +2,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { Metadata } from "next";
+import { Sources } from "@/components/Sources";
 import { GUIDES, guideBySlug } from "@/data/guides";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const guide = guideBySlug((await params).slug);
+  return guide ? { title: `${guide.title} — smartglass.games`, description: guide.summary } : {};
 }
 
 export default async function GuidePage({
@@ -32,6 +43,7 @@ export default async function GuidePage({
       <div className="prose-guide">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{guide.body}</ReactMarkdown>
       </div>
+      {guide.sources && <Sources sources={guide.sources} />}
     </article>
   );
 }

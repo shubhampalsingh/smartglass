@@ -10,12 +10,12 @@ const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instr
 export const metadata: Metadata = {
   title: "smartglass.games — gaming on smart glasses, figured out",
   description:
-    "The hub for gaming on AR display glasses: honest rankings of XREAL, Viture, RayNeo and Rokid, plus setup guides for Steam Deck, Switch, and cloud gaming rigs.",
+    "The hub for gaming on AR display glasses: XREAL, VITURE, RayNeo and Rokid compared with sources, plus setup guides for Steam Deck, Switch, and cloud gaming rigs.",
   metadataBase: new URL("https://smartglass.games"),
   openGraph: {
     title: "smartglass.games",
     description:
-      "Honest rankings and setup guides for gaming on smart glasses — Steam Deck, Switch 2, cloud rigs and more.",
+      "Sourced comparisons and setup guides for gaming on smart glasses — Steam Deck, Switch 2, cloud rigs and more.",
     url: "https://smartglass.games",
     siteName: "smartglass.games",
   },
@@ -29,16 +29,16 @@ export default function RootLayout({
       <body className={`${grotesk.variable} ${instrument.variable} min-h-screen antialiased`}>
         <nav className="sticky top-0 z-20 border-b border-line bg-abyss/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3 text-sm font-semibold">
-            <Link href="/" className="display mr-3 text-lg font-bold">
+            <Link href="/" className="display mr-1 text-lg font-bold sm:mr-3">
               🕶️ <span className="gradient-text">smartglass</span>.games
             </Link>
             <Link href="/glasses" className="rounded-full px-3 py-1.5 text-dim hover:bg-white/5 hover:text-frost">
-              Rankings
+              Compare
             </Link>
             <Link href="/guides" className="rounded-full px-3 py-1.5 text-dim hover:bg-white/5 hover:text-frost">
               Guides
             </Link>
-            <a href="#newsletter" className="btn ml-auto px-4 py-1.5 text-xs">
+            <a href="#newsletter" className="btn ml-auto hidden px-4 py-1.5 text-xs sm:block">
               Get the drop
             </a>
           </div>
